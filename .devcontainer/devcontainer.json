@@ -2,21 +2,15 @@
   "name": "Linux Desktop Computer",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {
-      "password": "ChangeMe123",
-      "webPort": "6080",
-      "vncPort": "5901"
-    },
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
     "ghcr.io/devcontainers/features/python:1": {},
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
-  "forwardPorts": [6080, 5901],
+  "forwardPorts": [6080],
   "portsAttributes": {
-    "6080": { "label": "Desktop", "onAutoForward": "notify" },
-    "5901": { "label": "VNC" }
+    "6080": { "label": "Desktop", "onAutoForward": "notify" }
   },
   "customizations": {
     "vscode": {
@@ -30,10 +24,11 @@
     }
   },
   "hostRequirements": {
-    "cpus": 2,
+    "cpus": 4,
     "memory": "8gb",
     "storage": "32gb"
   },
   "remoteUser": "vscode",
-  "postCreateCommand": "bash .devcontainer/setup.sh"
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start-desktop.sh"
 }
